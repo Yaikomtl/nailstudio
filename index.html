@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMÉ — Nail Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f7;
+  --white:#ffffff;
+  --sand:#f5f0e8;
+  --sand2:#ece6db;
+  --clay:#c4a882;
+  --clay-dark:#8a6b45;
+  --clay-deep:#5a3f22;
+  --text:#1e1812;
+  --muted:#7a6b5a;
+  --border:#e0d9ce;
+  --border-light:#ede9e1;
+  --sage:#5a7a62;
+  --sage-bg:#edf2ee;
+  --r:8px;--rl:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,249,247,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 48px;height:64px;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;color:var(--clay-deep);letter-spacing:0.12em;text-decoration:none;text-transform:uppercase;}
+.logo span{color:var(--clay);}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{font-size:13px;color:var(--muted);text-decoration:none;letter-spacing:0.04em;transition:color .2s;}
+.nav-links a:hover{color:var(--clay-dark);}
+.btn-clay{background:var(--clay-dark);color:var(--white);border:none;padding:10px 22px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;border-radius:100px;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block;}
+.btn-clay:hover{background:var(--clay-deep);transform:translateY(-1px);}
+.btn-outline{background:transparent;color:var(--clay-dark);border:1px solid var(--clay);padding:10px 22px;font-family:'DM Sans',sans-serif;font-size:13px;border-radius:100px;cursor:pointer;transition:all .2s;display:inline-block;text-decoration:none;}
+.btn-outline:hover{background:var(--sand);border-color:var(--clay-dark);}
+
+/* HERO */
+.hero{min-height:100vh;padding:100px 48px 64px;display:grid;grid-template-columns:1fr 440px;gap:60px;align-items:center;background:var(--bg);}
+.hero-eyebrow{display:inline-block;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--clay-dark);background:var(--sand);border:1px solid var(--border);padding:5px 16px;border-radius:100px;margin-bottom:24px;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(52px,6vw,80px);font-weight:300;line-height:1.1;color:var(--clay-deep);margin-bottom:16px;letter-spacing:-0.01em;}
+.hero-title em{font-style:italic;color:var(--clay);}
+.hero-sub{font-size:15px;font-weight:300;color:var(--muted);line-height:1.75;max-width:460px;margin-bottom:32px;}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px;}
+.hero-promise{font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:var(--clay);line-height:1.4;padding-top:28px;border-top:1px solid var(--border);}
+
+.hero-right{display:flex;flex-direction:column;gap:14px;}
+.hero-card{background:var(--white);border:1px solid var(--border);border-radius:var(--rl);padding:28px;box-shadow:0 4px 28px rgba(90,63,34,0.06);}
+.hc-title{font-size:14px;font-weight:500;color:var(--text);margin-bottom:16px;}
+.perk-row{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid var(--border-light);}
+.perk-row:last-child{border-bottom:none;}
+.perk-icon{width:36px;height:36px;background:var(--sand);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.perk-t{font-size:14px;font-weight:500;color:var(--text);}
+.perk-s{font-size:12px;color:var(--muted);margin-top:2px;font-weight:300;}
+.next-avail{background:var(--sage-bg);border:1px solid #c0d8c6;border-radius:var(--r);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;}
+.na-label{font-size:12px;color:var(--sage);font-weight:500;}
+.na-time{font-size:14px;font-weight:500;color:var(--sage);margin-top:2px;}
+
+/* STATS */
+.stats-row{background:var(--clay-deep);padding:28px 48px;display:grid;grid-template-columns:repeat(4,1fr);}
+.stat-box{text-align:center;padding:0 16px;border-right:1px solid rgba(255,255,255,0.1);}
+.stat-box:last-child{border-right:none;}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--white);}
+.stat-l{font-size:11px;letter-spacing:0.08em;color:rgba(255,255,255,0.45);margin-top:3px;}
+
+/* SERVICES */
+section{padding:80px 48px;}
+.s-label{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--clay);margin-bottom:10px;}
+.s-title{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,3.5vw,46px);font-weight:300;color:var(--clay-deep);margin-bottom:8px;}
+.s-sub{font-size:14px;color:var(--muted);font-weight:300;margin-bottom:36px;line-height:1.6;}
+
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.svc-card{background:var(--white);border:1px solid var(--border-light);border-radius:var(--rl);padding:24px;transition:all .25s;cursor:default;}
+.svc-card:hover{border-color:var(--clay);box-shadow:0 4px 20px rgba(90,63,34,0.08);transform:translateY(-2px);}
+.svc-icon{font-size:28px;margin-bottom:14px;}
+.svc-name{font-size:16px;font-weight:500;color:var(--text);margin-bottom:8px;}
+.svc-desc{font-size:13px;color:var(--muted);line-height:1.6;font-weight:300;}
+.svc-price{margin-top:16px;padding-top:14px;border-top:1px solid var(--border-light);font-size:14px;font-weight:500;color:var(--clay-dark);}
+.svc-time{font-size:12px;color:var(--clay);margin-top:3px;}
+
+/* MASTERS */
+.masters-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.master-card{background:var(--white);border:1px solid var(--border-light);border-radius:var(--rl);overflow:hidden;transition:box-shadow .25s;}
+.master-card:hover{box-shadow:0 6px 28px rgba(90,63,34,0.1);}
+.master-img{height:180px;background:var(--sand);display:flex;align-items:center;justify-content:center;}
+.master-initials{width:72px;height:72px;border-radius:50%;background:var(--sand2);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--clay-dark);}
+.master-info{padding:20px 22px;}
+.master-name{font-size:16px;font-weight:500;color:var(--text);}
+.master-spec{font-size:13px;color:var(--muted);margin-top:4px;font-weight:300;}
+.master-exp{display:inline-block;margin-top:10px;font-size:12px;color:var(--clay-dark);background:var(--sand);padding:3px 10px;border-radius:100px;}
+.master-btn{margin-top:14px;width:100%;padding:10px;background:transparent;border:1px solid var(--border);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:13px;border-radius:100px;cursor:pointer;transition:all .2s;}
+.master-btn:hover{border-color:var(--clay);color:var(--clay-dark);}
+
+/* GALLERY */
+.gallery-section{background:var(--sand);}
+.gallery-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;}
+.gal-item{aspect-ratio:1;background:var(--sand2);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:28px;border:1px solid var(--border);transition:transform .2s;cursor:default;}
+.gal-item:hover{transform:scale(1.02);}
+.gal-item.large{grid-column:span 2;grid-row:span 2;font-size:48px;}
+
+/* REVIEWS */
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.review-card{background:var(--white);border:1px solid var(--border-light);border-radius:var(--rl);padding:24px;}
+.review-stars{color:#c4851a;font-size:14px;letter-spacing:2px;margin-bottom:12px;}
+.review-text{font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--muted);line-height:1.65;margin-bottom:14px;}
+.review-author{font-size:13px;font-weight:500;color:var(--text);}
+.review-date{font-size:12px;color:var(--clay);margin-top:2px;}
+
+/* BOOKING */
+.booking-wrap{display:grid;grid-template-columns:1fr 360px;gap:56px;align-items:start;}
+.booking-card{background:var(--white);border:1px solid var(--border-light);border-radius:var(--rl);padding:36px;box-shadow:0 4px 28px rgba(90,63,34,0.06);}
+.bc-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--clay-deep);margin-bottom:6px;}
+.bc-sub{font-size:14px;color:var(--muted);margin-bottom:28px;font-weight:300;}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:7px;}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);background:var(--white);outline:none;transition:border-color .2s;font-weight:300;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--clay);}
+.field textarea{resize:none;height:80px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.submit-btn{width:100%;padding:14px;background:var(--clay-dark);color:var(--white);border:none;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;border-radius:100px;cursor:pointer;transition:all .2s;margin-top:4px;}
+.submit-btn:hover{background:var(--clay-deep);}
+.success-msg{display:none;background:var(--sage-bg);border:1px solid #c0d8c6;border-radius:var(--r);padding:14px;font-size:14px;color:var(--sage);margin-top:12px;text-align:center;}
+
+.contacts-side{position:sticky;top:84px;}
+.cs-title{font-size:13px;font-weight:500;color:var(--text);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:20px;}
+.cs-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--border-light);}
+.cs-item:last-of-type{border-bottom:none;}
+.cs-icon{font-size:18px;flex-shrink:0;margin-top:2px;}
+.cs-l{font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);}
+.cs-v{font-size:14px;color:var(--text);margin-top:3px;line-height:1.5;font-weight:300;}
+.insta-link{display:flex;align-items:center;gap:8px;margin-top:16px;padding:12px 16px;background:var(--sand);border:1px solid var(--border);border-radius:var(--r);text-decoration:none;color:var(--muted);font-size:14px;transition:all .2s;}
+.insta-link:hover{border-color:var(--clay);color:var(--clay-dark);}
+
+/* FOOTER */
+footer{background:var(--clay-deep);color:rgba(255,255,255,0.4);padding:48px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,0.08);}
+.ft-logo{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;letter-spacing:0.12em;color:var(--white);margin-bottom:10px;text-transform:uppercase;}
+.ft-desc{font-size:13px;line-height:1.7;color:rgba(255,255,255,0.35);font-weight:300;}
+.ft-col-t{font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--white);margin-bottom:14px;}
+.ft-links{list-style:none;}
+.ft-links li{margin-bottom:9px;}
+.ft-links a{font-size:13px;color:rgba(255,255,255,0.35);text-decoration:none;transition:color .2s;font-weight:300;}
+.ft-links a:hover{color:var(--clay);}
+.ft-bottom{padding-top:24px;display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,0.2);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+.hero-left>*{animation:fadeUp .7s ease both;}
+.hero-left>*:nth-child(1){animation-delay:.1s;}
+.hero-left>*:nth-child(2){animation-delay:.2s;}
+.hero-left>*:nth-child(3){animation-delay:.3s;}
+.hero-left>*:nth-child(4){animation-delay:.4s;}
+.hero-left>*:nth-child(5){animation-delay:.5s;}
+.hero-right{animation:fadeUp .7s .3s ease both;}
+
+@media(max-width:900px){
+  nav{padding:0 20px;}
+  .nav-links{display:none;}
+  .hero{grid-template-columns:1fr;padding:90px 20px 48px;gap:36px;}
+  .stats-row{grid-template-columns:1fr 1fr;padding:24px 20px;gap:16px;}
+  .stat-box{border-right:none;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.1);}
+  .stat-box:nth-child(3),.stat-box:nth-child(4){border-bottom:none;}
+  section{padding:56px 20px;}
+  .services-grid,.masters-grid,.reviews-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:repeat(3,1fr);}
+  .gal-item.large{grid-column:span 1;grid-row:span 1;font-size:28px;}
+  .booking-wrap{grid-template-columns:1fr;}
+  .contacts-side{position:static;}
+  footer{padding:40px 20px 24px;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px;}
+  .ft-bottom{flex-direction:column;gap:6px;}
+  .form-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#">LU<span>M</span>É</a>
+  <ul class="nav-links">
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#masters">Мастера</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+    <li><a href="#booking">Запись</a></li>
+  </ul>
+  <a href="#booking" class="btn-clay">Записаться</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Nail Studio · Алматы · с 2020</div>
+    <h1 class="hero-title">Маникюр,<br>который <em>восхищает</em></h1>
+    <p class="hero-sub">Профессиональный уход за ногтями. Авторские дизайны, гипоаллергенные материалы, стерильные инструменты. Ваши руки заслуживают лучшего.</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-clay">Записаться онлайн</a>
+      <a href="#services" class="btn-outline">Услуги и цены</a>
+    </div>
+    <p class="hero-promise">"Каждая деталь имеет значение"</p>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hc-title">Наши преимущества</div>
+      <div class="perk-row"><div class="perk-icon">✨</div><div><div class="perk-t">Авторские дизайны</div><div class="perk-s">Более 200 уникальных образов и трендов</div></div></div>
+      <div class="perk-row"><div class="perk-icon">🧴</div><div><div class="perk-t">Топ-материалы</div><div class="perk-s">OPI, CND Shellac, IBD — без аммиака</div></div></div>
+      <div class="perk-row"><div class="perk-icon">🔬</div><div><div class="perk-t">Стерильность</div><div class="perk-s">Автоклавная стерилизация инструментов</div></div></div>
+      <div class="perk-row"><div class="perk-icon">💛</div><div><div class="perk-t">Уютная атмосфера</div><div class="perk-s">Чай, кофе, спокойная музыка</div></div></div>
+    </div>
+    <div class="next-avail">
+      <div>
+        <div class="na-label">Ближайшая запись</div>
+        <div class="na-time">Сегодня, 15:00 — есть место</div>
+      </div>
+      <a href="#booking" class="btn-clay" style="font-size:12px;padding:8px 16px;">→</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="stat-box"><div class="stat-n">5+</div><div class="stat-l">лет в Алматы</div></div>
+  <div class="stat-box"><div class="stat-n">3200+</div><div class="stat-l">довольных гостей</div></div>
+  <div class="stat-box"><div class="stat-n">4.9</div><div class="stat-l">рейтинг 2GIS</div></div>
+  <div class="stat-box"><div class="stat-n">200+</div><div class="stat-l">дизайнов</div></div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="s-label">Прайс-лист</div>
+  <h2 class="s-title">Наши услуги</h2>
+  <p class="s-sub">Все процедуры включают уход за кожей рук и консультацию по дизайну</p>
+  <div class="services-grid">
+    <div class="svc-card">
+      <div class="svc-icon">💅</div>
+      <div class="svc-name">Маникюр классический</div>
+      <div class="svc-desc">Обрезной маникюр с обработкой кутикулы, уход за ногтями. Покрытие на выбор или без.</div>
+      <div class="svc-price">от 4 500 ₸</div>
+      <div class="svc-time">⏱ 60 мин</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">✨</div>
+      <div class="svc-name">Маникюр + гель-лак</div>
+      <div class="svc-desc">Классический маникюр с покрытием гель-лаком. Держится до 3-4 недель. Более 150 оттенков.</div>
+      <div class="svc-price">от 7 000 ₸</div>
+      <div class="svc-time">⏱ 80–90 мин</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🎨</div>
+      <div class="svc-name">Дизайн ногтей</div>
+      <div class="svc-desc">Авторские рисунки, градиент, фольга, стразы. От минимализма до сложных арт-образов.</div>
+      <div class="svc-price">от 2 000 ₸</div>
+      <div class="svc-time">⏱ 20–60 мин</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">💎</div>
+      <div class="svc-name">Наращивание ногтей</div>
+      <div class="svc-desc">Акрил или гель. Моделирование формы, укрепление, естественный результат.</div>
+      <div class="svc-price">от 12 000 ₸</div>
+      <div class="svc-time">⏱ 120–150 мин</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🌸</div>
+      <div class="svc-name">Педикюр</div>
+      <div class="svc-desc">Аппаратный педикюр, ванночка с солью, уход за кожей стоп. Покрытие включено.</div>
+      <div class="svc-price">от 8 500 ₸</div>
+      <div class="svc-time">⏱ 90 мин</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🍯</div>
+      <div class="svc-name">SPA-маникюр</div>
+      <div class="svc-desc">Парафинотерапия, питательная маска, массаж рук. Максимальный уход и расслабление.</div>
+      <div class="svc-price">от 11 000 ₸</div>
+      <div class="svc-time">⏱ 100–120 мин</div>
+    </div>
+  </div>
+</section>
+
+<!-- MASTERS -->
+<section id="masters" style="background:var(--sand);">
+  <div class="s-label">Наша команда</div>
+  <h2 class="s-title">Мастера</h2>
+  <p class="s-sub">Каждый мастер прошёл международное обучение и постоянно повышает квалификацию</p>
+  <div class="masters-grid">
+    <div class="master-card">
+      <div class="master-img"><div class="master-initials">АК</div></div>
+      <div class="master-info">
+        <div class="master-name">Айгерим Касымова</div>
+        <div class="master-spec">Маникюр · Дизайн · Наращивание</div>
+        <div class="master-exp">Опыт 7 лет</div>
+        <button class="master-btn" onclick="selectMaster('Айгерим Касымова')">Записаться к Айгерим</button>
+      </div>
+    </div>
+    <div class="master-card">
+      <div class="master-img"><div class="master-initials">ДН</div></div>
+      <div class="master-info">
+        <div class="master-name">Дана Нурланова</div>
+        <div class="master-spec">Педикюр · SPA · Гель-лак</div>
+        <div class="master-exp">Опыт 5 лет</div>
+        <button class="master-btn" onclick="selectMaster('Дана Нурланова')">Записаться к Дане</button>
+      </div>
+    </div>
+    <div class="master-card">
+      <div class="master-img"><div class="master-initials">МА</div></div>
+      <div class="master-info">
+        <div class="master-name">Милана Ахметова</div>
+        <div class="master-spec">Арт-дизайн · Акрил · Фольга</div>
+        <div class="master-exp">Опыт 4 года</div>
+        <button class="master-btn" onclick="selectMaster('Милана Ахметова')">Записаться к Милане</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" style="padding:64px 48px;">
+  <div class="s-label">Наши работы</div>
+  <h2 class="s-title">Галерея</h2>
+  <p class="s-sub" style="margin-bottom:32px">Каждый дизайн — это отдельная история</p>
+  <div class="gallery-grid">
+    <div class="gal-item large">💅</div>
+    <div class="gal-item">🌸</div>
+    <div class="gal-item">✨</div>
+    <div class="gal-item">💎</div>
+    <div class="gal-item">🌿</div>
+    <div class="gal-item">🎨</div>
+    <div class="gal-item">🌙</div>
+    <div class="gal-item large">🦋</div>
+    <div class="gal-item">🌺</div>
+    <div class="gal-item">⭐</div>
+  </div>
+  <p style="margin-top:24px;font-size:14px;color:var(--muted);font-weight:300;">Больше работ в нашем Instagram → <a href="https://instagram.com/lume_nails_almaty" target="_blank" style="color:var(--clay-dark);">@lume_nails_almaty</a></p>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="s-label">Гости о нас</div>
+  <h2 class="s-title">Отзывы</h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">«Хожу к Айгерим уже год. Всегда предлагает что-то новое и интересное. Руки после маникюра выглядят безупречно. Атмосфера — просто кайф.»</div>
+      <div class="review-author">Сания М.</div><div class="review-date">Алматы · апрель 2025</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">«Делала SPA-маникюр перед свадьбой — это было настоящее удовольствие. Руки выглядели идеально на всех фото. Спасибо Дане огромное!»</div>
+      <div class="review-author">Жанара К.</div><div class="review-date">Алматы · март 2025</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">«Попросила сложный арт-дизайн с цветами — Милана сделала именно то что я хотела, ещё красивее. Держится уже 4 недели без скола.»</div>
+      <div class="review-author">Алина Б.</div><div class="review-date">Алматы · май 2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking" style="background:var(--sand);">
+  <div class="booking-wrap">
+    <div>
+      <div class="s-label">Онлайн-запись</div>
+      <h2 class="s-title">Записаться</h2>
+      <p class="s-sub" style="margin-bottom:28px">Выберите услугу и мастера — подтвердим запись в течение 30 минут</p>
+      <div class="booking-card">
+        <div class="bc-title">Форма записи</div>
+        <div class="bc-sub">Заполните — мы позвоним для подтверждения</div>
+        <div class="form-row">
+          <div class="field"><label>Ваше имя</label><input type="text" id="b-name" placeholder="Айгерим"></div>
+          <div class="field"><label>Телефон</label><input type="tel" id="b-phone" placeholder="+7 (___) ___-__-__"></div>
+        </div>
+        <div class="field">
+          <label>Услуга</label>
+          <select id="b-service">
+            <option value="">Выберите услугу</option>
+            <option>Маникюр классический — от 4 500 ₸</option>
+            <option>Маникюр + гель-лак — от 7 000 ₸</option>
+            <option>Дизайн ногтей — от 2 000 ₸</option>
+            <option>Наращивание ногтей — от 12 000 ₸</option>
+            <option>Педикюр — от 8 500 ₸</option>
+            <option>SPA-маникюр — от 11 000 ₸</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Мастер</label>
+          <select id="b-master">
+            <option value="">Любой свободный мастер</option>
+            <option>Айгерим Касымова</option>
+            <option>Дана Нурланова</option>
+            <option>Милана Ахметова</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Дата</label><input type="date" id="b-date"></div>
+          <div class="field">
+            <label>Время</label>
+            <select id="b-time">
+              <option value="">Выберите</option>
+              <option>10:00</option><option>11:00</option><option>12:00</option>
+              <option>13:00</option><option>14:00</option><option>15:00</option>
+              <option>16:00</option><option>17:00</option><option>18:00</option>
+              <option>19:00</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>Пожелания по дизайну</label><textarea id="b-comment" placeholder="Опишите желаемый дизайн или прикрепите фото в WhatsApp..."></textarea></div>
+        <button class="submit-btn" onclick="submitBooking()">Отправить заявку</button>
+        <div class="success-msg" id="b-success">✓ Заявка принята! Позвоним в течение 30 минут для подтверждения записи.</div>
+      </div>
+    </div>
+
+    <div class="contacts-side">
+      <div class="cs-title">Контакты</div>
+      <div class="cs-item"><div class="cs-icon">📍</div><div><div class="cs-l">Адрес</div><div class="cs-v">г. Алматы, ул. Жибек Жолы 115<br>ТЦ «Рамстор», 3 этаж</div></div></div>
+      <div class="cs-item"><div class="cs-icon">📞</div><div><div class="cs-l">Телефон</div><div class="cs-v">+7 (701) 777-44-22<br>+7 (727) 250-30-10</div></div></div>
+      <div class="cs-item"><div class="cs-icon">🕐</div><div><div class="cs-l">Режим работы</div><div class="cs-v">Пн–Пт: 10:00–20:00<br>Сб–Вс: 10:00–19:00</div></div></div>
+      <div class="cs-item"><div class="cs-icon">💬</div><div><div class="cs-l">WhatsApp / Telegram</div><div class="cs-v">@lume_nails</div></div></div>
+      <a href="https://instagram.com/lume_nails_almaty" target="_blank" class="insta-link">📸 Instagram — @lume_nails_almaty</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="ft-logo">LUMÉ</div>
+      <div class="ft-desc">Студия маникюра в Алматы. Авторские дизайны, топ-материалы, уютная атмосфера. С 2020 года.</div>
+    </div>
+    <div>
+      <div class="ft-col-t">Услуги</div>
+      <ul class="ft-links">
+        <li><a href="#services">Маникюр</a></li>
+        <li><a href="#services">Гель-лак</a></li>
+        <li><a href="#services">Педикюр</a></li>
+        <li><a href="#services">SPA-маникюр</a></li>
+        <li><a href="#services">Дизайн</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-col-t">Студия</div>
+      <ul class="ft-links">
+        <li><a href="#masters">Мастера</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+        <li><a href="#booking">Запись</a></li>
+        <li><a href="https://instagram.com/lume_nails_almaty" target="_blank">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <span>© 2025 LUMÉ Nail Studio. Все права защищены.</span>
+    <span>Алматы, Казахстан</span>
+  </div>
+</footer>
+
+<script>
+var today = new Date().toISOString().split('T')[0];
+document.getElementById('b-date').setAttribute('min', today);
+
+function selectMaster(name){
+  document.getElementById('b-master').value = name;
+  document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+}
+
+function submitBooking(){
+  var name=document.getElementById('b-name').value.trim();
+  var phone=document.getElementById('b-phone').value.trim();
+  var service=document.getElementById('b-service').value;
+  if(!name||!phone||!service){alert('Заполните имя, телефон и выберите услугу.');return;}
+  var btn=document.querySelector('.submit-btn');
+  btn.disabled=true;btn.textContent='Отправляем...';
+  setTimeout(function(){
+    btn.disabled=false;btn.textContent='Отправить заявку';
+    ['b-name','b-phone','b-service','b-master','b-date','b-time','b-comment'].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el) el.value='';
+    });
+    document.getElementById('b-success').style.display='block';
+    setTimeout(function(){document.getElementById('b-success').style.display='none';},7000);
+  },900);
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var id=this.getAttribute('href');
+    if(id.length>1){e.preventDefault();document.querySelector(id).scrollIntoView({behavior:'smooth'});}
+  });
+});
+</script>
+</body>
+</html>
